@@ -1,10 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="da">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pigelilll – Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="menu.js" defer></script>
 </head>
 <body>
-
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Pigelilll – Hjem">Pigelilll</a>
+        <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Åbn menu">
+            <img src="assets/menu.svg" alt="">
+            <span aria-hidden="true">×</span>
+        </button>
+        <nav id="navigation" aria-label="Hovedmenu">
+            <a class="home" href="index.html" aria-current="page">Hjem</a>
+            <span>Om mig</span>
+            <span>Projekter</span>
+            <span>Min garderobe</span>
+            <span class="contact">Kontakt mig</span>
+        </nav>
+    </header>
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <img class="lace" src="assets/blonde.png" alt="">
+                <h1 id="hero-title"><span class="title">Portfolio</span> <span>Pigelilll</span></h1>
+                <p>Multimediedesigner med fokus på<br>styling, foto og video</p>
+                <button class="projects" type="button" disabled>Se mine projekter</button>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
