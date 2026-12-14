@@ -6,6 +6,7 @@
     <title>Pigelilll – Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script src="menu.js" defer></script>
+    <script src="kamera.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -16,7 +17,7 @@
         </button>
         <nav id="navigation" aria-label="Hovedmenu">
             <a class="home" href="index.html" aria-current="page">Hjem</a>
-            <span>Om mig</span>
+            <a href="#om-mig">Om mig</a>
             <span>Projekter</span>
             <span>Min garderobe</span>
             <span class="contact">Kontakt mig</span>
@@ -29,6 +30,36 @@
                 <h1 id="hero-title"><span class="title">Portfolio</span> <span>Pigelilll</span></h1>
                 <p>Multimediedesigner med fokus på<br>styling, foto og video</p>
                 <button class="projects" type="button" disabled>Se mine projekter</button>
+            </div>
+        </section>
+
+        <section id="om-mig" aria-labelledby="about-title">
+            <div class="about-content">
+                <header class="about-heading">
+                    <h2 id="about-title">Hvem er jeg?</h2>
+                    <p>Mennesket bag designet.</p>
+                </header>
+
+                <div class="camera" role="group" aria-label="Billeder af Ea">
+                    <div class="camera-screen" aria-live="polite" aria-atomic="true"></div>
+                    <img class="camera-frame" src="assets/kamera.png" alt="">
+                    <div class="camera-controls">
+                        <button type="button" aria-label="Forrige billede">←</button>
+                        <button type="button" aria-label="Næste billede">→</button>
+                    </div>
+                </div>
+
+                <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                    <filter id="paper-color" color-interpolation-filters="sRGB">
+                        <feFlood flood-color="#fff9f2"/>
+                        <feComposite in2="SourceAlpha" operator="in"/>
+                    </filter>
+                </svg>
+                <div class="note">
+                    <p>Jeg hedder Ea Vang Føste, er 22 år, bor på Falster og studerer multimediedesign. Jeg har en stor passion for mode, styling og visuel storytelling.</p>
+                    <p>Jeg elsker at skabe visuelle universer, hvor farver, detaljer og stemninger spiller sammen. Gennem foto, video og design ønsker jeg at fortælle historier, der vækker følelser og skaber en genkendelig identitet.</p>
+                    <a class="wardrobe-link" aria-disabled="true">Se hvad jeg er klædt på med →</a>
+                </div>
             </div>
         </section>
     </main>
