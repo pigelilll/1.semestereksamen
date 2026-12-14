@@ -1142,6 +1142,21 @@ a.project-card:hover, a.project-card:focus-visible {
         min-height: 14cqw;
     }
 
+    /* Del rækkerne til titlen og de tre par af underoverskrifter og brødtekst. */
+    .behind .case-panel:has(> div:not([hidden])) {
+        display: grid;
+        grid-row: span 7;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+
+    .behind .case-panel > div:not([hidden]) {
+        display: grid;
+        grid-row: span 6;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+
     .behind h3 {
         font-size: 3.27cqw;
         margin-bottom: 1.11cqw;
