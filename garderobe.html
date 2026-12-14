@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Min garderobe – Pigelilll</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="garderobe.css">
+    <script src="menu.js" defer></script>
+    <script src="garderobe.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="brand" href="index.html#top" aria-label="Pigelilll – Hjem">Pigelilll</a>
+        <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Åbn menu">
+            <img src="assets/menu.svg" alt="">
+            <span aria-hidden="true">×</span>
+        </button>
+        <nav id="navigation" aria-label="Hovedmenu">
+            <a class="home" href="index.html#top">Hjem</a>
+            <a href="index.html#om-mig">Om mig</a>
+            <a href="projekter.html">Projekter</a>
+            <a href="#top" aria-current="page">Min garderobe</a>
+            <a class="contact" href="kontakt.html">Kontakt mig</a>
+        </nav>
+    </header>
+    <main class="wardrobe">
+        <header class="wardrobe-intro">
+            <a href="index.html">← Hjem</a>
+            <h1>Min garderobe</h1>
+            <p>Her er det, jeg er klædt på med: kompetencer, værktøjer og min vej hertil.</p>
+        </header>
+
+        <section class="wardrobe-stage" aria-label="Udforsk garderoben">
+            <div class="cabinet">
+                <div class="categories" role="group" aria-label="Kategorier">
+                    <button type="button" aria-controls="vej" aria-expanded="false">Min vej hertil</button>
+                    <button type="button" aria-controls="vaerktoejer" aria-expanded="false">Værktøjer</button>
+                    <button type="button" aria-controls="kompetencer" aria-expanded="false">Kompetencer</button>
+                </div>
+                <p class="hint" aria-live="polite">Tryk på skabet eller vælg en kategori.</p>
+                <button class="doors" type="button" aria-expanded="false" aria-label="Åbn skabet – Min vej hertil">
+                    <img src="assets/garderobe/lukket.png" alt="">
+                    <img src="assets/garderobe/aaben.png" alt="">
+                </button>
+                <div class="items" id="vej" hidden>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Kastanievej Efterskole" data-description="På min kreative efterskole havde jeg foto og tøjdesign som linjefag. Her kunne jeg udforske mine kreative interesser og mit visuelle udtryk.">
+                            <span class="item-icon efterskole" aria-hidden="true"></span>
+                            Kastanievej<br>Efterskole<br>Foto / tøjdesign
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Handelsskolen / HHX" data-description="Jeg har gået på handelsskolen og taget en HHX-uddannelse. Der lærte jeg om virksomheder, branding, markedsføring og at analysere målgrupper.">
+                            <span class="item-icon hhx" aria-hidden="true"></span>
+                            HHX
+                        </button>
+                    </div>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Zealand" data-description="Jeg er i gang med multimediedesign, hvor jeg arbejder med digitalt design, kommunikation og udvikling.">
+                            <span class="item-icon zealand" aria-hidden="true"></span>
+                            Zealand<br>Multimedie-<br>design
+                        </button>
+                    </div>
+                </div>
+                <div class="items" id="vaerktoejer" hidden>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Figma" data-description="Jeg bruger Figma til at designe layouts og lave interaktive prototyper.">
+                            <span class="item-icon figma" aria-hidden="true"></span>
+                            Figma
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Premiere Pro" data-description="Jeg bruger Premiere Pro til at klippe og redigere mine videoer.">
+                            <span class="item-icon premiere" aria-hidden="true"></span>
+                            Premiere Pro
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="PhpStorm" data-description="Jeg bruger PhpStorm til at omsætte mine designs til kode og bygge hjemmesider.">
+                            <span class="item-icon phpstorm" aria-hidden="true"></span>
+                            PhpStorm
+                        </button>
+                    </div>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Photoshop" data-description="Jeg bruger Photoshop til at redigere billeder og arbejde med komposition og detaljer.">
+                            <span class="item-icon photoshop" aria-hidden="true"></span>
+                            Photoshop
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Lightroom" data-description="Jeg bruger Lightroom til at justere lys og farver og skabe et ensartet udtryk i en billedserie.">
+                            <span class="item-icon lightroom" aria-hidden="true"></span>
+                            Lightroom
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="GitHub" data-description="Jeg har brugt Git og GitHub til at holde styr på ændringer i koden under et gruppeprojekt.">
+                            <span class="item-icon github" aria-hidden="true"></span>
+                            GitHub
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Procreate" data-description="Jeg bruger Procreate til at tegne digitalt og afprøve idéer i skitser.">
+                            <span class="item-icon procreate" aria-hidden="true"></span>
+                            Procreate
+                        </button>
+                    </div>
+                </div>
+                <div class="items" id="kompetencer" hidden>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Styling" data-description="Jeg elsker at sammensætte looks, finde den rette stil og skabe et personligt visuelt udtryk.">
+                            <span class="item-icon styling" aria-hidden="true"></span>
+                            Styling
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Video" data-description="Jeg er interesseret i at skabe og redigere video og visuelt indhold til sociale medier.">
+                            <span class="item-icon video" aria-hidden="true"></span>
+                            Video
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Digitalt design" data-description="Jeg designer layouts og interaktive prototyper til apps og hjemmesider.">
+                            <span class="item-icon digital" aria-hidden="true"></span>
+                            Digitalt design
+                        </button>
+                    </div>
+                    <div class="item-column">
+                        <button type="button" aria-haspopup="dialog" data-title="Foto" data-description="Jeg er optaget af fotografering, visuelle detaljer og at fortælle historier gennem billeder.">
+                            <span class="item-icon foto" aria-hidden="true"></span>
+                            Foto
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Visuel identitet" data-description="Jeg bruger farver, typografi og billeder til at skabe et genkendeligt visuelt udtryk.">
+                            <span class="item-icon identitet" aria-hidden="true"></span>
+                            Visuel identitet
+                        </button>
+                        <button type="button" aria-haspopup="dialog" data-title="Konceptudvikling" data-description="Jeg udvikler idéer ud fra et behov og omsætter dem til koncepter, der kan afprøves.">
+                            <span class="item-icon koncept" aria-hidden="true"></span>
+                            Konceptudvikling
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="detail" aria-labelledby="detail-title" aria-describedby="detail-description">
+            <div class="detail-body">
+                <span class="item-icon" aria-hidden="true"></span>
+                <h2 id="detail-title"></h2>
+                <p id="detail-description"></p>
+                <form method="dialog">
+                    <button>Luk</button>
+                </form>
+            </div>
+        </dialog>
+    </main>
+    <footer class="site-footer">
+        <div class="signature">Pigelilll</div>
+        <div class="footer-columns">
+            <nav aria-labelledby="explore-title">
+                <h2 id="explore-title">Udforsk</h2>
+                <a href="index.html#top">Hjem</a>
+                <a href="index.html#om-mig">Om mig</a>
+                <a href="#top">Min garderobe</a>
+                <a href="projekter.html">Tidligere projekter</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+            <section aria-labelledby="details-title">
+                <h2 id="details-title">Kontakt</h2>
+                <address>
+                    <span>+20 84 38 39</span>
+                    <a href="mailto:eafoeste@gmail.com">eafoeste@gmail.com</a>
+                </address>
+                <p>Har du spørgsmål eller lyst til et samarbejde?<br>Skriv endelig til mig.</p>
+            </section>
+            <section aria-labelledby="social-title">
+                <h2 id="social-title">Følg mig</h2>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/pigelilll/" target="_blank" rel="noopener noreferrer">
+                        <picture>
+                            <source media="(768px <= width < 1200px)" srcset="assets/instagram-tablet.svg">
+                            <img src="assets/instagram.svg" alt="Instagram">
+                        </picture>
+                    </a>
+                    <a href="https://www.tiktok.com/@pigelilll?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
+                        <picture>
+                            <source media="(768px <= width < 1200px)" srcset="assets/tiktok-tablet.svg">
+                            <img src="assets/tiktok.svg" alt="TikTok">
+                        </picture>
+                    </a>
+                </div>
+            </section>
+        </div>
+        <small>© 2026 Pigelilll. Alle rettigheder forbeholdes.</small>
+    </footer>
+</body>
+</html>

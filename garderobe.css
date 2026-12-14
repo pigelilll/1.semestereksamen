@@ -1,0 +1,311 @@
+.wardrobe-intro {
+    box-sizing: border-box;
+    max-width: 550px;
+    margin: auto;
+    padding: 3px 6.15% 23px;
+}
+
+.wardrobe-intro a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--wine);
+    font-size: 14px;
+}
+
+.wardrobe-intro a:hover {
+    text-decoration: underline;
+}
+
+.wardrobe-intro h1 {
+    padding: 3px 0;
+    font: bold 36px/48px "Old Standard TT", serif;
+}
+
+.wardrobe-intro p {
+    margin: 0;
+    line-height: 20px;
+}
+
+.wardrobe-stage {
+    background: var(--blue);
+}
+
+.cabinet {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, 550px);
+    margin: auto;
+    aspect-ratio: 390 / 396;
+    color: var(--wine);
+    text-align: center;
+}
+
+.wardrobe button {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.08cqw;
+    padding: 6.15cqw 6.15cqw 0;
+    font-size: 3.59cqw;
+}
+
+.categories button {
+    min-height: 11.28cqw;
+    border-radius: 100px;
+    background: var(--cream);
+}
+
+.categories button[aria-expanded="true"], .detail button {
+    color: var(--cream);
+    background: var(--wine);
+}
+
+.categories button:hover {
+    box-shadow: inset 0 0 0 2px var(--wine);
+}
+
+.hint {
+    margin: 2.05cqw 0 0;
+    font-size: 3.59cqw;
+    line-height: 6.15cqw;
+}
+
+.doors {
+    position: absolute;
+    inset: 27.18cqw 24.87% auto;
+    height: 62.05cqw;
+}
+
+.doors img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doors[aria-expanded="true"] img:first-child,
+.doors[aria-expanded="false"] img:last-child {
+    display: none;
+}
+
+/* Hver side af skabet har sin egen kolonne med ikoner. */
+.item-column {
+    position: absolute;
+    top: 28.21cqw;
+    width: 23.6%;
+    display: grid;
+    grid-auto-rows: 20.51cqw;
+    justify-items: center;
+    align-items: start;
+    --start: 158%;
+}
+
+.item-column:first-child {
+    left: .76%;
+}
+
+.item-column:last-child {
+    right: .76%;
+    --start: -158%;
+}
+
+#vej .item-column:first-child {
+    top: 33.85cqw;
+    grid-auto-rows: 32.56cqw;
+}
+
+#vej .item-column:last-child {
+    top: 44.87cqw;
+}
+
+#vaerktoejer .item-column:last-child {
+    grid-auto-rows: 16.41cqw;
+    --icon-size: 8.72cqw;
+}
+
+.item-column button {
+    width: 100%;
+    font-size: 3.08cqw;
+    line-height: 1.22;
+    color: var(--brown);
+}
+
+#kompetencer .item-column button:nth-child(n+2) {
+    font-size: 2.82cqw;
+}
+
+.item-column button:hover {
+    color: var(--wine);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .item-column {
+        animation: unfold .38s ease-out;
+    }
+
+    @keyframes unfold {
+        from { transform: translateX(var(--start)) scale(.5); opacity: 0; }
+        to { transform: translateX(0) scale(1); opacity: 1; }
+    }
+}
+
+.item-icon {
+    display: block;
+    width: var(--icon-size, 10.26cqw);
+    aspect-ratio: 1;
+    margin: 0 auto .77cqw;
+    background: center / contain no-repeat;
+}
+
+.efterskole { background-image: url("assets/garderobe/efterskole.png"); }
+.hhx { background-image: url("assets/garderobe/hhx.png"); }
+.zealand { background-image: url("assets/garderobe/zealand.png"); }
+.figma { background-image: url("assets/garderobe/figma.png"); }
+.premiere { border-radius: 17%; background-image: url("assets/garderobe/premiere.png"); }
+.phpstorm { background-image: url("assets/garderobe/phpstorm.png"); }
+.photoshop { background-image: url("assets/garderobe/photoshop.png"); }
+.lightroom { border-radius: 18%; background-image: url("assets/garderobe/lightroom.png"); }
+.github { background-image: url("assets/garderobe/github.png"); }
+.procreate { background-image: url("assets/garderobe/procreate.png"); }
+.styling { background-image: url("assets/garderobe/styling.png"); }
+
+/* Fjern den hvide margen i de to eksporterede ikoner. */
+.figma { clip-path: circle(29.8%); }
+.photoshop { clip-path: inset(20% round 10%); }
+
+.item-column :is(.figma, .photoshop) { transform: scale(1.55); }
+.item-column .styling { transform: translateY(-5%) scale(1.5); }
+
+.foto {
+    background-image: url("assets/garderobe/foto.svg");
+    background-size: 78.12% 59.38%;
+}
+
+.video {
+    background-image: url("assets/garderobe/klap-top.svg"), url("assets/garderobe/klap-bund.svg");
+    background-position: 42.55% 18.42%, 50% 74.36%;
+    background-size: 68.8% 32.2%, 68.74% 39.06%;
+}
+
+/* De tre skitser er placeret ved siden af hinanden på samme billedark. */
+.identitet, .digital, .koncept {
+    background-image: url("assets/garderobe/skitser.png");
+    clip-path: inset(12.5% 0);
+    background-size: 345.14% 153.4%;
+    background-position: 94.69% 52.56%;
+}
+
+.identitet {
+    background-image: url("assets/garderobe/farver.png");
+    clip-path: inset(4.68% 0);
+    background-size: 383.1% 170.27%;
+    background-position: 6.33% 40.89%;
+}
+
+.digital {
+    clip-path: inset(11.33% 0);
+    background-size: 352.25% 156.56%;
+    background-position: 48.63% 40.55%;
+}
+
+.detail {
+    width: min(342px, 90vw);
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--cream);
+    color: var(--brown);
+    text-align: center;
+}
+
+.detail::backdrop {
+    background: rgb(45 33 30 / 40%);
+}
+
+.detail-body {
+    padding: 20px 20px 16px;
+}
+
+.detail .item-icon {
+    width: 48px;
+    margin-bottom: 10px;
+}
+
+.detail .styling { background-image: url("assets/garderobe/boejle.svg"); }
+.detail .foto { background-image: url("assets/garderobe/kamera.svg"); }
+.detail .video { background-image: url("assets/garderobe/video-top.svg"), url("assets/garderobe/video-bund.svg"); }
+.detail :is(.identitet, .digital, .koncept) { background-image: url("assets/garderobe/detaljer.png"); }
+
+.detail h2 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 36px;
+}
+
+.detail p {
+    display: grid;
+    place-items: center;
+    min-height: 84px;
+    margin: 6px 4px 8px;
+    font-size: 15px;
+}
+
+.detail button {
+    width: 122px;
+    min-height: 32px;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    .wardrobe-intro {
+        max-width: 1600px;
+        padding: min(1.39vw, 22px) 5.56% min(1.58vw, 25px);
+    }
+
+    .wardrobe-intro a {
+        min-height: min(3.056vw, 49px);
+        font-size: clamp(14px, 1.39vw, 22px);
+    }
+
+    .wardrobe-intro h1 {
+        padding: min(1.32vw, 21px) 0 min(.44vw, 7px);
+        font-size: min(4.44vw, 71px);
+        line-height: min(5.42vw, 87px);
+    }
+
+    .wardrobe-intro p {
+        font-size: clamp(15px, 1.667vw, 27px);
+        line-height: min(2.5vw, 40px);
+    }
+
+    .cabinet {
+        width: clamp(520px, 58.23%, 932px);
+        aspect-ratio: 838.5 / 830;
+    }
+
+    .categories {
+        padding-top: 4.77cqw;
+    }
+
+    .hint {
+        font-size: 2.86cqw;
+    }
+
+    .doors, .item-column {
+        translate: 0 -1.38cqw;
+    }
+
+    .foto { background-image: url("assets/garderobe/foto-stor.svg"); }
+    .video { background-image: url("assets/garderobe/klap-top-stor.svg"), url("assets/garderobe/klap-bund-stor.svg"); }
+}
