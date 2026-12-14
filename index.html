@@ -8,19 +8,19 @@
     <script src="menu.js" defer></script>
     <script src="kamera.js" defer></script>
 </head>
-<body>
+<body id="top">
     <header class="site-header">
-        <a class="brand" href="index.html" aria-label="Pigelilll – Hjem">Pigelilll</a>
+        <a class="brand" href="#top" aria-label="Pigelilll – Hjem">Pigelilll</a>
         <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Åbn menu">
             <img src="assets/menu.svg" alt="">
             <span aria-hidden="true">×</span>
         </button>
         <nav id="navigation" aria-label="Hovedmenu">
-            <a class="home" href="index.html" aria-current="page">Hjem</a>
+            <a class="home" href="#top" aria-current="page">Hjem</a>
             <a href="#om-mig">Om mig</a>
-            <span>Projekter</span>
+            <a href="#projekter">Projekter</a>
             <span>Min garderobe</span>
-            <span class="contact">Kontakt mig</span>
+            <a class="contact" href="#kontakt">Kontakt mig</a>
         </nav>
     </header>
     <main>
@@ -32,6 +32,8 @@
                 <a class="projects" href="#projekter">Se mine projekter</a>
             </div>
         </section>
+
+        <div class="brand-strip" aria-hidden="true">Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / Pigelilll / </div>
 
         <section id="om-mig" aria-labelledby="about-title">
             <div class="about-content">
@@ -91,6 +93,52 @@
                 </article>
             </div>
         </section>
+
+        <section id="kontakt" aria-labelledby="contact-title">
+            <h2 id="contact-title">Skal vi skabe noget sammen?</h2>
+            <p>Jeg vil gerne høre fra dig.</p>
+            <a class="contact" href="mailto:eafoeste@gmail.com">Kontakt mig →</a>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="signature">Pigelilll</div>
+        <div class="footer-columns">
+            <nav aria-labelledby="explore-title">
+                <h2 id="explore-title">Udforsk</h2>
+                <a href="#top">Hjem</a>
+                <a href="#om-mig">Om mig</a>
+                <span>Min garderobe</span>
+                <a href="#projekter">Tidligere projekter</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+            <section aria-labelledby="details-title">
+                <h2 id="details-title">Kontakt</h2>
+                <address>
+                    <span>+20 84 38 39</span>
+                    <a href="mailto:eafoeste@gmail.com">eafoeste@gmail.com</a>
+                </address>
+                <p>Har du spørgsmål eller lyst til et samarbejde?<br>Skriv endelig til mig.</p>
+            </section>
+            <section aria-labelledby="social-title">
+                <h2 id="social-title">Følg mig</h2>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/pigelilll/" target="_blank" rel="noopener noreferrer">
+                        <picture>
+                            <source media="(768px <= width < 1200px)" srcset="assets/instagram-tablet.svg">
+                            <img src="assets/instagram.svg" alt="Instagram">
+                        </picture>
+                    </a>
+                    <a href="https://www.tiktok.com/@pigelilll?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">
+                        <picture>
+                            <source media="(768px <= width < 1200px)" srcset="assets/tiktok-tablet.svg">
+                            <img src="assets/tiktok.svg" alt="TikTok">
+                        </picture>
+                    </a>
+                </div>
+            </section>
+        </div>
+        <small>© 2026 Pigelilll. Alle rettigheder forbeholdes.</small>
+    </footer>
 </body>
 </html>
