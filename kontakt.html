@@ -32,7 +32,7 @@
         </header>
 
         <div class="contact-area">
-            <form id="kontaktformular" aria-label="Kontaktformular" aria-describedby="send-status" tabindex="-1">
+            <form id="kontaktformular" method="post" action="send-kontakt.php" aria-label="Kontaktformular" aria-describedby="send-status" tabindex="-1">
                 <address>
                     <span class="monogram" aria-hidden="true">P</span>
                     +20 84 38 39
@@ -41,26 +41,26 @@
 
                 <div>
                     <label for="navn">Navn</label>
-                    <input id="navn" type="text" autocomplete="name" placeholder="Dit navn" required
+                    <input id="navn" name="navn" maxlength="120" type="text" autocomplete="name" placeholder="Dit navn" required
                            pattern=".*\S.*" aria-describedby="navn-fejl">
                     <small id="navn-fejl" aria-live="polite"></small>
                 </div>
                 <div>
                     <label for="email">E-mail</label>
-                    <input id="email" type="email" autocomplete="email" placeholder="Din e-mail" required
+                    <input id="email" name="email" maxlength="254" type="email" autocomplete="email" placeholder="Din e-mail" required
                            aria-describedby="email-fejl">
                     <small id="email-fejl" aria-live="polite"></small>
                 </div>
                 <div class="message-field">
                     <label for="besked">Besked</label>
-                    <textarea id="besked" placeholder="Fortæl kort om dit projekt" required
+                    <textarea id="besked" name="besked" maxlength="5000" placeholder="Fortæl kort om dit projekt" required
                               aria-describedby="besked-fejl"></textarea>
                     <small id="besked-fejl" aria-live="polite"></small>
                 </div>
 
                 <div class="send-area">
                     <button class="contact" type="submit" disabled>Send besked</button>
-                    <p id="send-status">Formularen kan endnu ikke sende beskeder.
+                    <p id="send-status" role="status">Aktivér JavaScript for at sende formularen.
                         Skriv i stedet til <a href="mailto:eafoeste@gmail.com">eafoeste@gmail.com</a>.</p>
                 </div>
             </form>
