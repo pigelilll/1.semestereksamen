@@ -76,7 +76,7 @@ try {
 
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
     $mail->setFrom($mail->Username, 'Pigelilll');
-    $mail->addAddress('eafoeste@gmail.com');
+    $mail->addAddress('eaf001@edu.zealand.dk');
     $mail->addReplyTo($email);
     $mail->Subject = 'Ny besked fra portfolioen';
     $mail->Body = "Navn: $name\nE-mail: $email\n\n$message";
