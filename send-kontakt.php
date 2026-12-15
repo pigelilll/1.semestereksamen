@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+use PHPMailer\PHPMailer\PHPMailer;
+
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -58,7 +60,31 @@ try {
         respond(503, ['sent' => false]);
     }
 
-    respond(503, ['sent' => false]);
+    require_once __DIR__ . '/PHPMailer/src/Exception.php';
+    require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
+    require_once __DIR__ . '/PHPMailer/src/SMTP.php';
+
+    $mail = new PHPMailer(true);
+    $mail->isSMTP();
+    $mail->Host = 'websmtp.simply.com';
+    $mail->Port = 587;
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->SMTPAuth = true;
+    $mail->Username = 'kontakt@xn--eapzealand-35a.dk';
+    $mail->Password = $password;
+    $mail->Timeout = 15;
+
+    $mail->CharSet = PHPMailer::CHARSET_UTF8;
+    $mail->setFrom($mail->Username, 'Pigelilll');
+    $mail->addAddress('eafoeste@gmail.com');
+    $mail->addReplyTo($email);
+    $mail->Subject = 'Ny besked fra portfolioen';
+    $mail->Body = "Navn: $name\nE-mail: $email\n\n$message";
+
+    if ($mail->send()) {
+        respond(200, ['sent' => true]);
+    }
+    respond(502, ['sent' => false]);
 } catch (Throwable $exception) {
     respond(502, ['sent' => false]);
 }
