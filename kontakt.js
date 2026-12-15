@@ -71,10 +71,10 @@ contactForm.addEventListener('submit', async event => {
             sendStatus.textContent = 'Ret de markerede felter og prøv igen.';
             contactForm.querySelector('[aria-invalid="true"]')?.focus();
         } else {
-            sendStatus.textContent = 'Beskeden kunne ikke sendes. Prøv igen eller skriv til eafoeste@gmail.com.';
+            sendStatus.textContent = 'Beskeden kunne ikke sendes. Prøv igen eller skriv til eaf001@edu.zealand.dk.';
         }
     } catch {
-        sendStatus.textContent = 'Afsendelsen kunne ikke bekræftes. Prøv igen eller skriv til eafoeste@gmail.com.';
+        sendStatus.textContent = 'Afsendelsen kunne ikke bekræftes. Prøv igen eller skriv til eaf001@edu.zealand.dk.';
     } finally {
         fields.forEach(field => field.readOnly = false);
         sendButton.disabled = false;
