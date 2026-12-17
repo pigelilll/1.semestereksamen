@@ -1022,9 +1022,31 @@ a.project-card:hover, a.project-card:focus-visible {
 }
 
 .behind h4 {
+    border-top: 1px solid #6217172e;
+    padding-top: 10px;
+    margin: 18px 0;
+    color: var(--wine);
     text-transform: uppercase;
     font-size: .8125em;
-    margin-top: 1em;
+}
+
+.behind .read-more:not([hidden]) {
+    box-sizing: border-box;
+    white-space: nowrap;
+    text-align: left;
+}
+
+@media (width < 768px) {
+    .behind h3 {
+        line-height: 1.54;
+        margin-bottom: 10px;
+    }
+
+    .behind .read-more:not([hidden]) {
+        margin-top: 10px;
+        padding-top: 10px;
+        min-height: 55px;
+    }
 }
 
 @media (min-width: 768px) {
@@ -1152,10 +1174,10 @@ a.project-card:hover, a.project-card:focus-visible {
         min-height: 14cqw;
     }
 
-    /* Del rækkerne til titlen og de tre par af underoverskrifter og brødtekst. */
+    /* Fælles rækker til titel, intro og tre par af underoverskrift og brødtekst. */
     .behind .case-panel:has(> div:not([hidden])) {
         display: grid;
-        grid-row: span 7;
+        grid-row: span 8;
         grid-template-rows: subgrid;
         row-gap: 0;
     }
@@ -1169,7 +1191,12 @@ a.project-card:hover, a.project-card:focus-visible {
 
     .behind h3 {
         font-size: 3.27cqw;
-        margin-bottom: 1.11cqw;
+        margin-bottom: 1.25cqw;
+    }
+
+    .behind h4 {
+        margin-top: 1.806cqw;
+        font-size: max(14px, 1.385cqw);
     }
 
     .behind .read-more:not([hidden]) {
@@ -1177,6 +1204,13 @@ a.project-card:hover, a.project-card:focus-visible {
         min-height: 6.25cqw;
         padding-top: 1.67cqw;
         font-size: max(16px, 1.89cqw);
+    }
+}
+
+@media (768px <= width < 1200px) {
+    .behind h4 {
+        padding-top: 7.1px;
+        margin-bottom: 12.8px;
     }
 }
 

@@ -10,14 +10,15 @@ function setExpanded(button, expanded) {
     for (const id of button.getAttribute('aria-controls').split(' ')) {
         const text = document.getElementById(id);
         text.hidden = !expanded;
-        const intro = text.parentElement.querySelector(':scope > p:first-of-type');
-        if (intro && intro !== text) intro.hidden = expanded;
     }
 }
 
 for (const button of document.querySelectorAll('.read-more')) {
-    button.addEventListener('click', () => {
-        setExpanded(button, button.getAttribute('aria-expanded') !== 'true');
+    button.addEventListener('click', event => {
+        const opening = button.getAttribute('aria-expanded') !== 'true';
+        setExpanded(button, opening);
+        // Bevar læsepositionen ved klik og tryk, men hold tastaturfokus i syne.
+        if (opening && event.detail > 0 && button.closest('.behind')) return;
         const bounds = button.getBoundingClientRect();
         if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
             button.scrollIntoView({ block: 'nearest' });
