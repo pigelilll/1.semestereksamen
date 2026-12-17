@@ -1,10 +1,9 @@
 const photos = [
-    { file: 'barndom.png', alt: 'Sort-hvidt billede af Ea som barn' },
-    { file: 'IMG_8902.png', alt: 'Ea i en hvid top med sorte prikker' },
-    { file: 'IMG_2128.png', alt: 'Ea med en orange blomst i håret', position: 'center top' },
-    { file: 'IMG_2714.png', alt: 'Ea med løse krøller og store guldøreringe' },
-    { file: 'IMG_3148.png', alt: 'Ea i en stribet bøllehat' },
-    { file: 'IMG_8904.png', alt: 'Ea med opsat hår foran en glasdør' }
+    { file: 'barndom.png', alt: 'Ea som barn, smilende i et sort-hvidt fotografi' },
+    { file: 'IMG_8904.png', alt: 'Ea med opsat hår og prikket top foran en glasdør' },
+    { file: 'IMG_8902.png', alt: 'Ea med hovedet på skrå i en hvid top med sorte prikker' },
+    { file: 'IMG_9221.jpg', alt: 'Ea med løst, bølget hår og lyseblå perlehalskæde' },
+    { file: 'IMG_9262.jpg', alt: 'Ea smiler med hovedet på skrå og lyseblå perlehalskæde' }
 ];
 
 const cameraScreen = document.querySelector('.camera-screen');
