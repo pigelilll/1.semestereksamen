@@ -2,6 +2,8 @@ const doors = document.querySelector('.doors');
 const categories = document.querySelectorAll('.categories button');
 const hint = document.querySelector('.hint');
 const detail = document.querySelector('.detail');
+const closedHint = hint.textContent;
+const desktop = window.matchMedia('(min-width: 768px)');
 let opener;
 
 function selectCategory(selected) {
@@ -14,8 +16,8 @@ function selectCategory(selected) {
     doors.setAttribute('aria-expanded', String(Boolean(selected)));
     doors.setAttribute('aria-label', selected ? 'Luk skabet' : 'Åbn skabet – Min vej hertil');
     hint.textContent = selected
-        ? 'Tryk på et ikon for at læse mere.'
-        : 'Tryk på skabet eller vælg en kategori.';
+        ? document.getElementById(selected.getAttribute('aria-controls')).dataset.hint
+        : closedHint;
 }
 
 doors.addEventListener('click', () => {
@@ -24,7 +26,9 @@ doors.addEventListener('click', () => {
 
 for (const button of categories) {
     button.addEventListener('click', () => {
-        selectCategory(button.getAttribute('aria-expanded') === 'true' ? null : button);
+        const active = button.getAttribute('aria-expanded') === 'true';
+        if (!active) selectCategory(button);
+        else if (!desktop.matches) selectCategory(null);
     });
 }
 

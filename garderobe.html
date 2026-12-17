@@ -28,7 +28,7 @@
         <header class="wardrobe-intro">
             <a href="index.html">← Hjem</a>
             <h1>Min garderobe</h1>
-            <p>Her er det, jeg er klædt på med: kompetencer, værktøjer og min vej hertil.</p>
+            <p>Åbn skabet og se, hvad jeg er klædt på med. Her finder du min uddannelsesvej, mine værktøjer og mine kompetencer.</p>
         </header>
 
         <section class="wardrobe-stage" aria-label="Udforsk garderoben">
@@ -40,10 +40,12 @@
                 </div>
                 <p class="hint" aria-live="polite">Tryk på skabet eller vælg en kategori.</p>
                 <button class="doors" type="button" aria-expanded="false" aria-label="Åbn skabet – Min vej hertil">
+                    <span class="open-label" aria-hidden="true">Åbn skabet</span>
                     <img src="assets/garderobe/lukket.png" alt="">
                     <img src="assets/garderobe/aaben.png" alt="">
                 </button>
-                <div class="items" id="vej" hidden>
+                <div class="items" id="vej" hidden
+                     data-hint="Tryk på et ikon for at læse om min uddannelsesvej.">
                     <div class="item-column">
                         <button type="button" aria-haspopup="dialog" data-title="Kastanievej Efterskole" data-description="På min kreative efterskole havde jeg foto og tøjdesign som linjefag. Her kunne jeg udforske mine kreative interesser og mit visuelle udtryk.">
                             <span class="item-icon efterskole" aria-hidden="true"></span>
@@ -61,7 +63,8 @@
                         </button>
                     </div>
                 </div>
-                <div class="items" id="vaerktoejer" hidden>
+                <div class="items" id="vaerktoejer" hidden
+                     data-hint="Tryk på et ikon for at læse, hvad jeg bruger programmerne til i mine projekter.">
                     <div class="item-column">
                         <button type="button" aria-haspopup="dialog" data-title="Figma" data-description="Jeg bruger Figma til at designe layouts og lave interaktive prototyper.">
                             <span class="item-icon figma" aria-hidden="true"></span>
@@ -95,7 +98,8 @@
                         </button>
                     </div>
                 </div>
-                <div class="items" id="kompetencer" hidden>
+                <div class="items" id="kompetencer" hidden
+                     data-hint="Tryk på et ikon for at læse, hvordan jeg arbejder med fx styling, foto og design.">
                     <div class="item-column">
                         <button type="button" aria-haspopup="dialog" data-title="Styling" data-description="Jeg elsker at sammensætte looks, finde den rette stil og skabe et personligt visuelt udtryk.">
                             <span class="item-icon styling" aria-hidden="true"></span>

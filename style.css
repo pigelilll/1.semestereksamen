@@ -601,6 +601,16 @@ a.contact:hover {
     background: var(--brown);
 }
 
+@media (hover: hover) {
+    .hero .projects:hover,
+    .camera-controls button:hover,
+    .wardrobe-link:hover,
+    .send-area button:enabled:hover {
+        background: var(--brown);
+        color: var(--cream);
+    }
+}
+
 .site-footer {
     max-width: 1600px;
     margin: auto;
@@ -1468,11 +1478,52 @@ a.project-card:hover, a.project-card:focus-visible {
     width: 68px;
     aspect-ratio: 1;
     margin: 0 auto 13px;
-    background: var(--wine);
+    background: var(--blue);
     border-radius: 50%;
+    color: var(--wine);
+    font-size: 20px;
+}
+
+.confirmation {
+    box-sizing: border-box;
+    width: min(21.375em, 90vw);
+    padding: 1.5em 1.25em 1.4375em;
+    border: 0;
+    border-radius: 1.125em;
+    box-shadow: 0 .5em 1.75em #2d211e40;
+    color: var(--brown);
+    background: var(--cream);
+    text-align: center;
+    font-size: 16px;
+}
+
+.confirmation::backdrop {
+    background: rgb(45 33 30 / 40%);
+}
+
+.confirmation h2 {
+    margin: 0;
+    font-size: 1.8125em;
+    line-height: 1.65;
+}
+
+.confirmation p {
+    margin: .5em 0 1.8125em;
+    min-height: 2.125em;
+    display: grid;
+    place-items: center;
+}
+
+.confirmation button {
+    border: 0;
+    border-radius: 1.1875em;
+    width: 9.375em;
+    min-height: 2.75em;
+    background: var(--wine);
     color: var(--blue);
-    font-size: 36px;
+    font: inherit;
     font-weight: bold;
+    cursor: pointer;
 }
 
 #kontaktformular label {
@@ -1597,9 +1648,7 @@ a.project-card:hover, a.project-card:focus-visible {
 
     .monogram {
         width: clamp(56px, 5.83vw, 93px);
-        font-size: clamp(32px, 3.33vw, 53px);
-        background: url("assets/kontakt-cirkel-tablet.svg") center / contain no-repeat;
-        color: var(--cream);
+        font-size: clamp(16.5px, 1.717vw, 27.4px);
         margin-bottom: min(1.18vw, 19px);
     }
 
@@ -1622,8 +1671,8 @@ a.project-card:hover, a.project-card:focus-visible {
     }
 }
 
-@media (min-width: 1200px) {
-    .monogram {
-        background-image: url("assets/kontakt-cirkel.svg");
+@media (min-width: 768px) {
+    .confirmation {
+        font-size: clamp(16px, 1.5vw, 21.6px);
     }
 }

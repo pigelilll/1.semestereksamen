@@ -26,6 +26,9 @@ function validateField(field) {
 const fields = contactForm.querySelectorAll('input, textarea');
 const sendButton = contactForm.querySelector('button');
 const sendStatus = document.getElementById('send-status');
+const confirmation = document.querySelector('.confirmation');
+
+confirmation.addEventListener('close', () => sendButton.focus());
 
 for (const field of fields) {
     field.addEventListener('blur', () => validateField(field));
@@ -65,7 +68,8 @@ contactForm.addEventListener('submit', async event => {
 
         if (response.ok && result.sent === true) {
             contactForm.reset();
-            sendStatus.textContent = 'Tak for din besked! Den er sendt.';
+            sendStatus.textContent = '';
+            confirmation.showModal();
         } else if (response.status === 422 && result.errors) {
             for (const field of fields) showError(field, result.errors[field.id] || '');
             sendStatus.textContent = 'Ret de markerede felter og prøv igen.';

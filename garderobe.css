@@ -2,7 +2,7 @@
     box-sizing: border-box;
     max-width: 550px;
     margin: auto;
-    padding: 3px 6.15% 23px;
+    padding: 3px 6.15% 15px;
 }
 
 .wardrobe-intro a {
@@ -36,7 +36,6 @@
     container-type: inline-size;
     width: min(100%, 550px);
     margin: auto;
-    aspect-ratio: 390 / 396;
     color: var(--wine);
     text-align: center;
 }
@@ -59,9 +58,18 @@
 }
 
 .categories button {
+    box-sizing: border-box;
     min-height: 11.28cqw;
+    border: 2.5px solid var(--wine);
     border-radius: 100px;
     background: var(--cream);
+}
+
+@media (hover: hover) {
+    .categories button:hover {
+        color: var(--cream);
+        background: var(--wine);
+    }
 }
 
 .categories button[aria-expanded="true"], .detail button {
@@ -69,20 +77,60 @@
     background: var(--wine);
 }
 
-.categories button:hover {
-    box-shadow: inset 0 0 0 2px var(--wine);
-}
-
 .hint {
-    margin: 2.05cqw 0 0;
+    display: grid;
+    place-items: center;
+    margin: 0 6.15%;
     font-size: 3.59cqw;
-    line-height: 6.15cqw;
+    line-height: 1.2;
 }
 
 .doors {
     position: absolute;
-    inset: 27.18cqw 24.87% auto;
+    inset: var(--cabinet-top) 24.87% auto;
     height: 62.05cqw;
+}
+
+.open-label {
+    position: absolute;
+    left: 103.5%;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 3.25cqw;
+    white-space: pre;
+    font-weight: bold;
+}
+
+.open-label::before {
+    content: "←  ";
+}
+
+.doors[aria-expanded="true"] .open-label {
+    display: none;
+}
+
+@media (width < 768px) {
+    .cabinet {
+        display: grid;
+        grid-template-columns: 100%;
+        --cabinet-top: 0px;
+    }
+
+    .hint {
+        margin-block: 20px 24px;
+    }
+
+    /* Skab og ikoner følger samme række, uanset hvor mange linjer hjælpeteksten fylder. */
+    .doors, .items {
+        grid-area: 3 / 1;
+        position: relative;
+        align-self: start;
+    }
+
+    .doors {
+        inset: auto;
+        margin: 0 24.87% 12.31cqw;
+    }
 }
 
 .doors img {
@@ -92,7 +140,7 @@
     object-fit: cover;
 }
 
-.doors[aria-expanded="true"] img:first-child,
+.doors[aria-expanded="true"] img:first-of-type,
 .doors[aria-expanded="false"] img:last-child {
     display: none;
 }
@@ -100,8 +148,8 @@
 /* Hver side af skabet har sin egen kolonne med ikoner. */
 .item-column {
     position: absolute;
-    top: 28.21cqw;
-    width: 23.6%;
+    top: calc(var(--cabinet-top) + 1.03cqw);
+    width: 22.56%;
     display: grid;
     grid-auto-rows: 20.51cqw;
     justify-items: center;
@@ -110,21 +158,21 @@
 }
 
 .item-column:first-child {
-    left: .76%;
+    left: 1.28%;
 }
 
 .item-column:last-child {
-    right: .76%;
+    right: 1.28%;
     --start: -158%;
 }
 
 #vej .item-column:first-child {
-    top: 33.85cqw;
+    top: calc(var(--cabinet-top) + 6.67cqw);
     grid-auto-rows: 32.56cqw;
 }
 
 #vej .item-column:last-child {
-    top: 44.87cqw;
+    top: calc(var(--cabinet-top) + 17.69cqw);
 }
 
 #vaerktoejer .item-column:last-child {
@@ -141,11 +189,6 @@
 
 #kompetencer .item-column button:nth-child(n+2) {
     font-size: 2.82cqw;
-}
-
-.item-column button:hover {
-    color: var(--wine);
-    text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -219,9 +262,10 @@
 }
 
 .detail {
+    box-sizing: border-box;
     width: min(342px, 90vw);
     padding: 0;
-    border: 0;
+    border: 2.5px solid var(--wine);
     border-radius: 16px;
     background: var(--cream);
     color: var(--brown);
@@ -233,7 +277,7 @@
 }
 
 .detail-body {
-    padding: 20px 20px 16px;
+    padding: 18px 14px 14px;
 }
 
 .detail .item-icon {
@@ -241,7 +285,6 @@
     margin-bottom: 10px;
 }
 
-.detail .styling { background-image: url("assets/garderobe/boejle.svg"); }
 .detail .foto { background-image: url("assets/garderobe/kamera.svg"); }
 .detail .video { background-image: url("assets/garderobe/video-top.svg"), url("assets/garderobe/video-bund.svg"); }
 .detail :is(.identitet, .digital, .koncept) { background-image: url("assets/garderobe/detaljer.png"); }
@@ -255,9 +298,11 @@
 .detail p {
     display: grid;
     place-items: center;
-    min-height: 84px;
-    margin: 6px 4px 8px;
-    font-size: 15px;
+    min-height: 70px;
+    max-width: 294px;
+    margin: 8px auto 20px;
+    font-size: 20px;
+    line-height: 28px;
 }
 
 .detail button {
@@ -291,7 +336,8 @@
 
     .cabinet {
         width: clamp(520px, 58.23%, 932px);
-        aspect-ratio: 838.5 / 830;
+        aspect-ratio: 838.5 / 866;
+        --cabinet-top: 30.09cqw;
     }
 
     .categories {
@@ -299,11 +345,28 @@
     }
 
     .hint {
+        min-height: 6.15cqw;
+        margin-top: 3.75cqw;
         font-size: 2.86cqw;
+        font-weight: bold;
+        color: var(--brown);
     }
 
-    .doors, .item-column {
-        translate: 0 -1.38cqw;
+    .open-label {
+        left: 104.5%;
+        top: 46%;
+        translate: none;
+        font-size: 3.22cqw;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .item-column .item-icon {
+            transition: scale .15s ease-out;
+        }
+    }
+
+    .item-column button:is(:hover, :focus-visible) .item-icon {
+        scale: 1.08;
     }
 
     .foto { background-image: url("assets/garderobe/foto-stor.svg"); }
