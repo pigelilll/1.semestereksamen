@@ -78,11 +78,10 @@
 }
 
 .hint {
-    display: grid;
-    place-items: center;
-    margin: 0 6.15%;
-    font-size: 3.59cqw;
-    line-height: 1.2;
+    margin: 20px 6.15% 24px;
+    color: var(--brown);
+    font: bold 3.59cqw/normal "Old Standard TT", serif;
+    text-wrap: balance;
 }
 
 .doors {
@@ -93,10 +92,11 @@
 
 .open-label {
     position: absolute;
-    left: 103.5%;
+    left: 100%;
     top: 50%;
     translate: 0 -50%;
-    font-size: 3.25cqw;
+    padding-block: 12px;
+    font-size: max(11px, 3.46cqw);
     white-space: pre;
     font-weight: bold;
 }
@@ -109,15 +109,11 @@
     display: none;
 }
 
-@media (width < 768px) {
+@media (width < 1200px) {
     .cabinet {
         display: grid;
         grid-template-columns: 100%;
         --cabinet-top: 0px;
-    }
-
-    .hint {
-        margin-block: 20px 24px;
     }
 
     /* Skab og ikoner følger samme række, uanset hvor mange linjer hjælpeteksten fylder. */
@@ -227,25 +223,34 @@
 .photoshop { clip-path: inset(20% round 10%); }
 
 .item-column :is(.figma, .photoshop) { transform: scale(1.55); }
-.item-column .styling { transform: translateY(-5%) scale(1.5); }
 
+/* De tre PNG-filer har forskellige gennemsigtige margener.
+   Placér det synlige motiv i midten uden at strække billedet. */
 .foto {
-    background-image: url("assets/garderobe/foto.svg");
-    background-size: 78.12% 59.38%;
+    background-image: url("assets/garderobe/kamera.png");
+    background-size: auto 225%;
+    background-position: 48.1% 10.33%;
 }
 
 .video {
-    background-image: url("assets/garderobe/klap-top.svg"), url("assets/garderobe/klap-bund.svg");
-    background-position: 42.55% 18.42%, 50% 74.36%;
-    background-size: 68.8% 32.2%, 68.74% 39.06%;
+    background-image: url("assets/garderobe/klaptrae.png");
+    background-size: auto 225%;
+    background-position: 34.09% 42.79%;
 }
 
-/* De tre skitser er placeret ved siden af hinanden på samme billedark. */
-.identitet, .digital, .koncept {
-    background-image: url("assets/garderobe/skitser.png");
-    clip-path: inset(12.5% 0);
-    background-size: 345.14% 153.4%;
-    background-position: 94.69% 52.56%;
+.digital {
+    background-image: url("assets/garderobe/fjernsyn.png");
+    background-size: auto 177%;
+    background-position: 41% .94%;
+}
+
+/* Justér motivernes underkant, så afstanden til teksten er ens. */
+.item-column :is(.styling, .foto, .video) {
+    transform: translateY(-5%) scale(1.5);
+}
+
+.item-column .digital {
+    transform: translateY(-10%) scale(1.65);
 }
 
 .identitet {
@@ -255,10 +260,15 @@
     background-position: 6.33% 40.89%;
 }
 
-.digital {
-    clip-path: inset(11.33% 0);
-    background-size: 352.25% 156.56%;
-    background-position: 48.63% 40.55%;
+.koncept {
+    background-image: url("assets/garderobe/skitser.png");
+    clip-path: inset(12.5% 0);
+    background-size: 345.14% 153.4%;
+    background-position: 94.69% 52.56%;
+}
+
+.item-column .koncept {
+    transform: translateY(6%);
 }
 
 .detail {
@@ -285,9 +295,24 @@
     margin-bottom: 10px;
 }
 
-.detail .foto { background-image: url("assets/garderobe/kamera.svg"); }
-.detail .video { background-image: url("assets/garderobe/video-top.svg"), url("assets/garderobe/video-bund.svg"); }
-.detail :is(.identitet, .digital, .koncept) { background-image: url("assets/garderobe/detaljer.png"); }
+.detail .foto {
+    background-size: auto 259%;
+    background-position: 48.41% 14.1%;
+}
+
+.detail .video {
+    background-size: auto 290.5%;
+    background-position: 38.02% 43.89%;
+}
+
+.detail .digital {
+    width: 62px;
+    margin-top: -14px;
+    background-size: auto 239%;
+    background-position: 44.97% 13.3%;
+}
+
+.detail :is(.identitet, .koncept) { background-image: url("assets/garderobe/detaljer.png"); }
 
 .detail h2 {
     margin: 0;
@@ -296,13 +321,10 @@
 }
 
 .detail p {
-    display: grid;
-    place-items: center;
-    min-height: 70px;
     max-width: 294px;
-    margin: 8px auto 20px;
-    font-size: 20px;
-    line-height: 28px;
+    margin: 8px auto 18px;
+    font-size: 15px;
+    line-height: 19px;
 }
 
 .detail button {
@@ -336,8 +358,6 @@
 
     .cabinet {
         width: clamp(520px, 58.23%, 932px);
-        aspect-ratio: 838.5 / 866;
-        --cabinet-top: 30.09cqw;
     }
 
     .categories {
@@ -345,20 +365,34 @@
     }
 
     .hint {
-        min-height: 6.15cqw;
-        margin-top: 3.75cqw;
+        margin-block: 3.75cqw 3cqw;
         font-size: 2.86cqw;
-        font-weight: bold;
-        color: var(--brown);
     }
 
     .open-label {
         left: 104.5%;
-        top: 46%;
-        translate: none;
         font-size: 3.22cqw;
     }
+}
 
+@media (min-width: 1200px) {
+    .cabinet {
+        aspect-ratio: 838.5 / 866;
+        --cabinet-top: 30.09cqw;
+    }
+
+    .hint {
+        margin-bottom: 0;
+    }
+
+    .open-label {
+        top: 46%;
+        translate: none;
+        padding-block: 0;
+    }
+}
+
+@media (min-width: 768px) {
     @media (prefers-reduced-motion: no-preference) {
         .item-column .item-icon {
             transition: scale .15s ease-out;
@@ -368,7 +402,4 @@
     .item-column button:is(:hover, :focus-visible) .item-icon {
         scale: 1.08;
     }
-
-    .foto { background-image: url("assets/garderobe/foto-stor.svg"); }
-    .video { background-image: url("assets/garderobe/klap-top-stor.svg"), url("assets/garderobe/klap-bund-stor.svg"); }
 }

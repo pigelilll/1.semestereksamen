@@ -591,6 +591,25 @@ h1 span:last-child {
     font: 18px/28px Allura, cursive;
 }
 
+.brand-track {
+    /* Banneret står stille, indtil banner.js har målt én gentagelse. */
+    --step: 0px;
+    --duration: 0s;
+    white-space: pre;
+    display: flex;
+    width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .brand-track {
+        animation: banner-scroll var(--duration) linear infinite;
+    }
+}
+
+@keyframes banner-scroll {
+    to { transform: translateX(var(--step)); }
+}
+
 #kontakt {
     padding: 27px 6% 32px;
     background: var(--blue);
