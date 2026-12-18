@@ -261,14 +261,14 @@
 }
 
 .koncept {
-    background-image: url("assets/garderobe/skitser.png");
-    clip-path: inset(12.5% 0);
-    background-size: 345.14% 153.4%;
-    background-position: 94.69% 52.56%;
+    background-image: url("assets/garderobe/konceptudvikling.png");
 }
 
 .item-column .koncept {
-    transform: translateY(6%);
+    width: 12.57cqw;
+    aspect-ratio: 320 / 248;
+    transform: translateY(-.26cqw);
+    margin-bottom: 1.03cqw;
 }
 
 .detail {
@@ -312,7 +312,8 @@
     background-position: 44.97% 13.3%;
 }
 
-.detail :is(.identitet, .koncept) { background-image: url("assets/garderobe/detaljer.png"); }
+.detail .identitet { background-image: url("assets/garderobe/detaljer.png"); }
+.detail .koncept { background-position: center 6.8px; }
 
 .detail h2 {
     margin: 0;
@@ -335,6 +336,12 @@
 }
 
 @media (min-width: 768px) {
+    .item-column .koncept {
+        width: 12.77cqw;
+        transform: translateY(-.33cqw);
+        margin-bottom: .87cqw;
+    }
+
     .wardrobe-intro {
         max-width: 1600px;
         padding: min(1.39vw, 22px) 5.56% min(1.58vw, 25px);
